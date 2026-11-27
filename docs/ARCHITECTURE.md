@@ -9,7 +9,7 @@ status: active
 
 # L4 Kernel Architecture
 
-> Architecture overview for **L4 Kernel**. For the full workspace architecture, see [`../../ARCHITECTURE.md`](../../ARCHITECTURE.md).
+> Architecture overview for **L4 Kernel**. For the full workspace architecture, see [`../../../ARCHITECTURE.md`](../../../ARCHITECTURE.md).
 
 ## Responsibilities
 
