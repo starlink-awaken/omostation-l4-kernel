@@ -9,7 +9,7 @@ status: active
 
 # L4 Kernel Architecture
 
-> Architecture overview for **L4 Kernel**. For the full workspace architecture, see [`../../../ARCHITECTURE.md`](https://github.com/starlink-awaken/omostation/blob/main/../ARCHITECTURE.md).
+> Architecture overview for **L4 Kernel**. For the full workspace architecture, see [`https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md`](https://github.com/starlink-awaken/omostation/blob/main/../ARCHITECTURE.md).
 
 ## Responsibilities
 
