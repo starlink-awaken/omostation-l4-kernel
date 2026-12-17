@@ -50,7 +50,10 @@ def test_ci_jobs_run_standalone_core_mode_without_private_checkouts() -> None:
 
     for job in workflow["jobs"].values():
         _assert_standalone_checkout(job)
-        _assert_core_mode(job)
+        # 只有真正安装依赖的 job 才受 core 模式约束；纯扫描类 job
+        # (如 security: uvx bandit) 不装依赖，不在本断言范围。
+        if any(step.get("name") == "Install dependencies" for step in job["steps"]):
+            _assert_core_mode(job)
 
 
 def test_health_workflow_uses_standalone_paths_and_optional_slack() -> None:
