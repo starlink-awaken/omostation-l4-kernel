@@ -2,7 +2,7 @@
 type: ssot
 owner: governance-team
 last_updated: 2026-09-03
-last-reviewed: 2026-09-18
+last-reviewed: 2026-12-23
 
 lifecycle: entry
 status: active
@@ -46,6 +46,7 @@ uv run ruff check "src/"
 
 - `域数量和域清单以 registry 与 L0/MOF 模型为准。`
 - 不要在项目说明里复制个人目录全量清单。
+- `uv.lock` 跟踪入库，升级依赖后须连同 `uv.lock` 一起提交。
 
 ## Verification
 
