@@ -13,7 +13,7 @@ def _load_workflow(name: str) -> dict:
 def _checkout_paths(job: dict) -> dict[str, str]:
     paths: dict[str, str] = {}
     for step in job["steps"]:
-        if step.get("uses") != "actions/checkout@v4":
+        if not str(step.get("uses", "")).startswith("actions/checkout@"):
             continue
         options = step.get("with", {})
         paths[options.get("path", ".")] = options.get("repository", "self")
