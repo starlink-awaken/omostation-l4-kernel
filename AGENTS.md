@@ -44,6 +44,8 @@ uv run ruff check "src/"
 
 ## Gotchas
 
+- Dependabot 语言依赖分组仅含 minor/patch（`update-types`），跨大版本单独开 PR；`groups` 配 `patterns: ["*"]` 会绕过 `ignore` 的 semver-major 限制。
+
 - `域数量和域清单以 registry 与 L0/MOF 模型为准。`
 - 不要在项目说明里复制个人目录全量清单。
 - `uv.lock` 跟踪入库，升级依赖后须连同 `uv.lock` 一起提交。
