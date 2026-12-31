@@ -74,7 +74,12 @@ jobs:
                   continue
               domain_root = overrides[domain.id]
               init_domain_kems(domain_root, domain_name=domain.name, owner="ci")
-              KemsPlane(domain_root).append_signal(
+              # init_domain_kems generates skeletons. Populate the required
+              # synthetic evidence explicitly; freshness alone must not pass.
+              kems = KemsPlane(domain_root)
+              kems.write_state({"last-reviewed": now, "source": "ci.health-fixture"})
+              kems.write_status({"status": "OK", "source": "ci.health-fixture"})
+              kems.append_signal(
                   {"ts": now, "type": "✅", "source": "ci.health-fixture", "message": "fixture ready"}
               )
 
@@ -96,24 +101,20 @@ jobs:
 
       - name: Check health status
         run: |
-          if [ -f health_report.json ]; then
-            python3 -c "
+          python3 - <<'PY'
           import json
-          import sys
+          from pathlib import Path
 
-          with open('health_report.json') as f:
-              data = json.load(f)
-
-          unhealthy = [d for d in data['domains'] if not d['fresh']]
-          if unhealthy:
-              print(f'发现 {len(unhealthy)} 个不健康的域:')
-              for d in unhealthy:
-                  print(f'  - {d[\"id\"]}: {d[\"issue_count\"]} 个问题')
-              sys.exit(1)
-          else:
-              print(f'所有 {data[\"total_domains\"]} 个域健康状态正常')
-          "
-          fi
+          data = json.loads(Path("health_report.json").read_text(encoding="utf-8"))
+          coverage = data["coverage"]
+          assert data["schema"] == "l4-health-observation/v1"
+          assert data["data_quality"] == "live"
+          assert coverage["complete"] is True
+          assert coverage["observed_document_domains"] == coverage["declared_document_domains"] > 0
+          assert coverage["observed_not_ready_domains"] == 0
+          assert coverage["observed_ready_domains"] == coverage["declared_document_domains"]
+          print("All declared synthetic document domains have current required evidence; no live domain claim.")
+          PY
       - name: Send notification on failure
         if: ${{ failure() && env.SLACK_WEBHOOK_URL != '' }}
         uses: 8398a7/action-slack@v3
